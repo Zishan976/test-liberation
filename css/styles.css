@@ -1,0 +1,322 @@
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  background-color: #f9f9f9;
+  color: #222;
+}
+
+h1,
+h2,
+h3 {
+  color: #003366;
+}
+
+header {
+  background-color: #002244;
+  color: white;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0 0;
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Hamburger menu button */
+#hamburger {
+  display: none;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* Hide nav list on small screens initially */
+#nav-list {
+  display: flex;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  #hamburger {
+    display: block;
+  }
+  #nav-list {
+    display: none;
+    flex-direction: column;
+    background-color: #002244;
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    padding: 1rem;
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    z-index: 1001;
+    width: 200px;
+  }
+  #nav-list.show {
+    display: flex;
+  }
+  #nav-list li {
+    margin-bottom: 0.5rem;
+  }
+  #nav-list li:last-child {
+    margin-bottom: 0;
+  }
+  #nav-list a {
+    color: white;
+    font-weight: 600;
+    display: block;
+  }
+}
+
+nav a:hover,
+nav a:focus {
+  text-decoration: underline;
+  outline: none;
+}
+
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+section {
+  margin-bottom: 3rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 6px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.featured-sections {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.featured-sections article {
+  flex: 1 1 30%;
+  background-color: #e6f0ff;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.filters,
+.photo-filters {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.filters label,
+.photo-filters label {
+  font-weight: 600;
+}
+
+#documents-list,
+#interview-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#documents-list li,
+#interview-list li {
+  padding: 0.5rem;
+  border-bottom: 1px solid #ddd;
+  cursor: pointer;
+}
+
+#documents-list li:hover,
+#interview-list li:hover,
+#documents-list li:focus,
+#interview-list li:focus {
+  background-color: #cce0ff;
+  outline: none;
+}
+
+#document-detail,
+#interview-detail {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #003366;
+  border-radius: 4px;
+  background-color: #f0f8ff;
+}
+
+#document-detail button,
+#interview-detail button {
+  margin-top: 1rem;
+  background-color: #003366;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#document-detail button:hover,
+#interview-detail button:hover,
+#document-detail button:focus,
+#interview-detail button:focus {
+  background-color: #001a4d;
+  outline: none;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gallery img:hover,
+.gallery img:focus {
+  transform: scale(1.05);
+  outline: none;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 1rem;
+  border-radius: 6px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: auto;
+  z-index: 2000;
+}
+
+.modal img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+#close-photo-modal {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #003366;
+}
+
+#close-photo-modal:hover,
+#close-photo-modal:focus {
+  color: #001a4d;
+  outline: none;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+form label {
+  font-weight: 600;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="date"],
+form select,
+form textarea,
+form input[type="file"] {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+form button {
+  width: fit-content;
+  background-color: #003366;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+form button:hover,
+form button:focus {
+  background-color: #001a4d;
+  outline: none;
+}
+
+address {
+  margin-top: 1rem;
+  font-style: normal;
+  color: #555;
+}
+
+.logo-text {
+  color: red;
+}
+
+.logo-text:hover {
+  text-shadow: 0px 0px 20px red;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #002244;
+  color: white;
+  font-size: 0.9rem;
+  margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .featured-sections {
+    flex-direction: column;
+  }
+}
